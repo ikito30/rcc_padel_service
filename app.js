@@ -174,7 +174,13 @@
             const target=currentPage<sections.length
                 ? document.querySelector(`.section-page[data-page="${currentPage}"]`)
                 : impressionPage;
-            target?.scrollIntoView({behavior:'smooth',block:'start'});
+            if (target) {
+                const sticky = document.querySelector('.progress-panel');
+                const stickyHeight = sticky ? sticky.getBoundingClientRect().height : 0;
+                const gap = window.matchMedia('(max-width: 760px)').matches ? 18 : 24;
+                const top = target.getBoundingClientRect().top + window.scrollY - stickyHeight - gap;
+                window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+            }
         }
     }
 
@@ -265,7 +271,14 @@
         const stageBody=document.getElementById('stageTableBody'); stageBody.textContent='';
         data.sectionResults.forEach(r => {
             const tr=document.createElement('tr');
-            [r.title,r.max,r.possible,r.obtained,r.percent===null?'Н/П':`${r.percent}%`].forEach(value => { const td=document.createElement('td'); td.textContent=String(value); tr.appendChild(td); });
+            const values=[r.title,r.max,r.possible,r.obtained,r.percent===null?'Н/П':`${r.percent}%`];
+            const labels=['Этап','Максимальный','Возможный с учётом Н/П','Получено','Результат'];
+            values.forEach((value,index) => {
+                const td=document.createElement('td');
+                td.textContent=String(value);
+                td.dataset.label=labels[index];
+                tr.appendChild(td);
+            });
             stageBody.appendChild(tr);
         });
 
@@ -383,7 +396,7 @@
         ctx.fillText(data.overallPercent===null?'Н/П':String(data.overallPercent),margin+34,y+128);
         if(data.overallPercent!==null){ctx.font='700 32px Arial,sans-serif';ctx.fillText('%',margin+145,y+125);}
         ctx.fillStyle=ink;ctx.font='700 29px Arial,sans-serif';ctx.fillText(`Получено: ${data.overallObtained} из ${data.overallPossible} возможных`,margin+355,y+92);
-        ctx.fillStyle=muted;ctx.font='22px Arial,sans-serif';ctx.fillText('Максимальный балл без Н/П: 60',margin+355,y+132);
+        ctx.fillStyle=muted;ctx.font='22px Arial,sans-serif';ctx.fillText('Максимальный балл: 60 · возможный уменьшается при Н/П',margin+355,y+132);
 
         y+=270;
         ctx.fillStyle=ink;ctx.font='700 30px Arial,sans-serif';ctx.fillText('Результаты по этапам',margin,y);
@@ -391,7 +404,7 @@
         const cols=[margin,660,780,910,1040];
         ctx.fillStyle='#eae3da';ctx.fillRect(margin,y,1056,50);
         ctx.fillStyle=ink;ctx.font='700 18px Arial,sans-serif';
-        ['Этап','Макс.','Возможный','Получено','%'].forEach((t,i)=>ctx.fillText(t,cols[i]+8,y+32));
+        ['Этап','Макс.','Возможный*','Получено','%'].forEach((t,i)=>ctx.fillText(t,cols[i]+8,y+32));
         y+=50;
         ctx.font='18px Arial,sans-serif';
         data.sectionResults.forEach(r=>{

@@ -38,11 +38,6 @@
         <p class="scenario"><strong>Сценарий:</strong> первое знакомство с паделом, запись на занятие с тренером.</p>
     </section>
 
-    <section class="instruction">
-        <h2>Как оценивать</h2>
-        <p><strong>2</strong> — соответствует описанию; <strong>1</strong> — соответствует частично; <strong>0</strong> — не соответствует; <strong>Н/П</strong> — не было возможности оценить. Отметьте один вариант в каждой строке. При частичном соответствии укажите конкретное отклонение в комментариях.</p>
-    </section>
-
     <div class="progress-panel" aria-live="polite">
         <div class="progress-top">
             <span id="stageProgress">1. Первое обращение и запись</span>
@@ -50,6 +45,11 @@
         </div>
         <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
     </div>
+
+    <section class="instruction">
+        <h2>Как оценивать</h2>
+        <p><strong>2</strong> — соответствует описанию; <strong>1</strong> — соответствует частично; <strong>0</strong> — не соответствует; <strong>Н/П</strong> — не было возможности оценить. Отметьте один вариант в каждой строке. При частичном соответствии укажите конкретное отклонение в комментариях.</p>
+    </section>
 
     <form id="surveyForm" novalidate>
         <div id="sectionsContainer"></div>
@@ -92,8 +92,8 @@
             </div>
             <div class="total-detail">
                 <span>Получено: <strong id="overallObtained">0</strong></span>
-                <span>Возможный балл: <strong id="overallPossible">0</strong></span>
-                <span>Максимум: <strong>60</strong></span>
+                <span>Возможный с учётом Н/П: <strong id="overallPossible">0</strong></span>
+                <span>Максимальный: <strong>60</strong></span>
             </div>
         </div>
 
@@ -101,11 +101,11 @@
         <div class="table-wrap">
             <table class="result-table">
                 <thead>
-                    <tr><th>Этап</th><th>Макс.</th><th>Возможный</th><th>Получено</th><th>%</th></tr>
+                    <tr><th>Этап</th><th>Максимальный</th><th>Возможный с учётом Н/П</th><th>Получено</th><th>%</th></tr>
                 </thead>
                 <tbody id="stageTableBody"></tbody>
                 <tfoot>
-                    <tr><th>ИТОГО</th><th>60</th><th id="footPossible">0</th><th id="footObtained">0</th><th id="footPercent">—</th></tr>
+                    <tr><th data-label="Этап">ИТОГО</th><th data-label="Максимальный">60</th><th id="footPossible" data-label="Возможный с учётом Н/П">0</th><th id="footObtained" data-label="Получено">0</th><th id="footPercent" data-label="Результат">—</th></tr>
                 </tfoot>
             </table>
         </div>

@@ -315,3 +315,50 @@ h1 .copper{color:var(--copper)}
   .page-indicator{grid-area:count}#prevBtn{grid-area:prev;width:100%;justify-self:stretch}#nextBtn{grid-area:next;width:100%;justify-self:stretch}
   .progress-top span:first-child{max-width:68%}
 }
+\n\n/* ===== Уточнения мобильной навигации и результатов ===== */
+.section-page{scroll-margin-top:120px}
+@media(max-width:760px){
+  /* Плавающий заголовок/прогресс идёт перед подсказкой «Как оценивать». */
+  .progress-panel{top:6px;margin:18px 0 16px;padding:11px 13px;border-radius:14px}
+  .progress-top{font-size:13px;line-height:1.25;margin-bottom:7px}
+  .progress-top span:first-child{max-width:72%;font-weight:700;color:var(--ink)}
+  .instruction{margin-top:12px;padding:16px 15px}
+  .instruction h2{font-size:16px;margin-bottom:8px}
+  .instruction p{font-size:13px;line-height:1.55}
+  .section-block.section-page,.overall-impression.section-page{margin-top:18px;scroll-margin-top:96px}
+  .section-title{margin-bottom:12px;line-height:1.2}
+
+  /* Итоговая таблица превращается в карточки, горизонтального скролла нет. */
+  .table-wrap{overflow:visible;border:0;background:transparent}
+  .result-table{display:block;width:100%;min-width:0;border-collapse:separate;font-size:14px}
+  .result-table thead{display:none}
+  .result-table tbody,.result-table tfoot{display:block;width:100%}
+  .result-table tbody tr,.result-table tfoot tr{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;
+    margin-bottom:12px;border:1px solid var(--line);border-radius:15px;
+    overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)
+  }
+  .result-table tbody td,.result-table tfoot th{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-width:0;padding:10px 12px;border:0;border-bottom:1px solid var(--line);
+    text-align:right;background:#fff;font-weight:600
+  }
+  .result-table tbody td::before,.result-table tfoot th::before{
+    content:attr(data-label);font-size:11px;line-height:1.2;font-weight:700;
+    color:var(--muted);text-align:left;text-transform:none
+  }
+  .result-table tbody td:first-child,.result-table tfoot th:first-child{
+    grid-column:1/-1;background:var(--soft);font-weight:800;text-align:left;
+    justify-content:flex-start;padding:12px
+  }
+  .result-table tbody td:first-child::before,.result-table tfoot th:first-child::before{display:none}
+  .result-table tbody td:nth-child(4),.result-table tbody td:nth-child(5),
+  .result-table tfoot th:nth-child(4),.result-table tfoot th:nth-child(5){border-bottom:0}
+  .result-table tfoot tr{border-color:var(--copper-light);margin-top:16px}
+  .result-table tfoot th{background:#fff}
+  .result-table tfoot th:first-child{background:#eadfd7;color:var(--ink)}
+
+  .total-card{display:grid;grid-template-columns:1fr;gap:14px}
+  .total-detail{width:100%;text-align:left;gap:8px}
+  .total-detail span{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:8px}
+}
