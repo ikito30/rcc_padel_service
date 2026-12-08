@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RCC Padel — оценка качества клиентского сервиса</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main class="container">
+    <div class="eyebrow">RCC PADEL · ОЦЕНКА СЕРВИСА</div>
+    <h1>Оценка качества <span class="copper">клиентского сервиса</span></h1>
+    <p class="subtitle">Падел-арены РМК</p>
+
+    <div class="subhead">
+        Цель: оценить качество обслуживания от первого обращения до завершения визита.
+    </div>
+
+    <section class="meta-card" aria-labelledby="visit-data-title">
+        <h2 id="visit-data-title">Данные проверки</h2>
+        <div class="meta-grid">
+            <label class="field">
+                <span>Дата звонка</span>
+                <input id="callDate" type="date">
+            </label>
+            <label class="field">
+                <span>Дата визита</span>
+                <input id="visitDate" type="date">
+            </label>
+            <label class="field">
+                <span>Время</span>
+                <input id="visitTime" type="time">
+            </label>
+        </div>
+        <p class="scenario"><strong>Сценарий:</strong> первое знакомство с паделом, запись на занятие с тренером.</p>
+    </section>
+
+    <section class="instruction">
+        <h2>Как оценивать</h2>
+        <p><strong>2</strong> — соответствует описанию; <strong>1</strong> — соответствует частично; <strong>0</strong> — не соответствует; <strong>Н/П</strong> — не было возможности оценить. Отметьте один вариант в каждой строке. При частичном соответствии укажите конкретное отклонение в комментариях.</p>
+    </section>
+
+    <div class="progress-panel" aria-live="polite">
+        <div class="progress-top">
+            <span id="stageProgress">1. Первое обращение и запись</span>
+            <span id="progressText">0 из 30</span>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+
+    <form id="surveyForm" novalidate>
+        <div id="sectionsContainer"></div>
+
+        <section id="impressionPage" class="section-page overall-impression" data-page="6">
+            <h2>Общее впечатление</h2>
+            <label>Что особенно понравилось, превзошло ожидания?
+                <textarea id="likedText"></textarea>
+            </label>
+            <label>Что вызвало неудобство или не соответствовало ожиданиям от премиальной арены?
+                <textarea id="discomfortText"></textarea>
+            </label>
+            <label>Возникло ли желание вернуться? Что повлияло на это решение?
+                <textarea id="returnText"></textarea>
+            </label>
+        </section>
+
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+        <div class="wizard-nav">
+            <button type="button" class="nav-btn nav-btn-secondary" id="prevBtn" disabled>← Назад</button>
+            <div class="page-indicator" id="pageIndicator">Этап 1 из 7</div>
+            <button type="button" class="nav-btn" id="nextBtn">Далее →</button>
+        </div>
+    </form>
+
+    <section id="resultsSection" class="results" hidden aria-live="polite">
+        <div class="results-header">
+            <div>
+                <h2>Итоговая оценка</h2>
+                <div class="profile-pill">RCC Padel</div>
+            </div>
+        </div>
+
+        <div class="total-card">
+            <div>
+                <span class="total-label">Результат</span>
+                <strong id="overallPercent">—</strong>
+                <span class="total-percent-sign">%</span>
+            </div>
+            <div class="total-detail">
+                <span>Получено: <strong id="overallObtained">0</strong></span>
+                <span>Возможный балл: <strong id="overallPossible">0</strong></span>
+                <span>Максимум: <strong>60</strong></span>
+            </div>
+        </div>
+
+        <h3 class="section-heading">Результаты по этапам</h3>
+        <div class="table-wrap">
+            <table class="result-table">
+                <thead>
+                    <tr><th>Этап</th><th>Макс.</th><th>Возможный</th><th>Получено</th><th>%</th></tr>
+                </thead>
+                <tbody id="stageTableBody"></tbody>
+                <tfoot>
+                    <tr><th>ИТОГО</th><th>60</th><th id="footPossible">0</th><th id="footObtained">0</th><th id="footPercent">—</th></tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <details class="details-panel">
+            <summary>Оценки по 30 критериям</summary>
+            <div id="criteriaResultList" class="criteria-result-list"></div>
+        </details>
+
+        <section id="overallImpressionResult" class="impression-result" hidden>
+            <h3 class="section-heading">Общее впечатление</h3>
+            <div id="impressionResultContent"></div>
+        </section>
+
+        <p class="result-disclaimer">Итог характеризует конкретное посещение, а не качество работы всей арены.</p>
+
+        <div class="result-actions">
+            <button type="button" class="retake-link" id="retakeBtn">Пройти заново</button>
+            <button type="button" class="btn" id="downloadPdfBtn">Скачать результат PDF</button>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+</body>
+</html>
