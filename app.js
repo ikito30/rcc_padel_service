@@ -132,7 +132,7 @@
                 else if (v !== null) obtained += Number(v);
             });
             const el=document.getElementById(`sectionTotal${sec.id}`);
-            if (el) el.innerHTML=`Получено: <strong>${obtained}</strong> · Максимальный: <strong>${sec.max}</strong>`;
+            if (el) el.innerHTML=`Итого: <strong>${obtained}</strong> баллов из <strong>${possible}</strong> возможных`;
         });
     }
 
@@ -263,14 +263,16 @@
         document.getElementById('overallPercent').textContent=data.overallPercent===null?'Н/П':String(data.overallPercent);
         document.querySelector('.total-percent-sign').hidden=data.overallPercent===null;
         document.getElementById('overallObtained').textContent=String(data.overallObtained);
+        document.getElementById('overallPossible').textContent=String(data.overallPossible);
+        document.getElementById('footPossible').textContent=String(data.overallPossible);
         document.getElementById('footObtained').textContent=String(data.overallObtained);
         document.getElementById('footPercent').textContent=data.overallPercent===null?'Н/П':`${data.overallPercent}%`;
 
         const stageBody=document.getElementById('stageTableBody'); stageBody.textContent='';
         data.sectionResults.forEach(r => {
             const tr=document.createElement('tr');
-            const values=[r.title,r.max,r.obtained,r.percent===null?'Н/П':`${r.percent}%`];
-            const labels=['Этап','Максимальный','Получено','Результат'];
+            const values=[r.title,r.max,r.possible,r.obtained,r.percent===null?'Н/П':`${r.percent}%`];
+            const labels=['Этап','Максимальный','Возможный с учётом Н/П','Получено','Результат'];
             values.forEach((value,index) => {
                 const td=document.createElement('td');
                 td.textContent=String(value);
@@ -393,16 +395,16 @@
         ctx.fillStyle=copperDark;ctx.font='700 70px Arial,sans-serif';
         ctx.fillText(data.overallPercent===null?'Н/П':String(data.overallPercent),margin+34,y+128);
         if(data.overallPercent!==null){ctx.font='700 32px Arial,sans-serif';ctx.fillText('%',margin+145,y+125);}
-        ctx.fillStyle=ink;ctx.font='700 29px Arial,sans-serif';ctx.fillText(`Получено: ${data.overallObtained}`,margin+355,y+92);
-        ctx.fillStyle=muted;ctx.font='22px Arial,sans-serif';ctx.fillText('Максимальный балл: 60',margin+355,y+132);
+        ctx.fillStyle=ink;ctx.font='700 29px Arial,sans-serif';ctx.fillText(`Получено: ${data.overallObtained} из ${data.overallPossible} возможных`,margin+355,y+92);
+        ctx.fillStyle=muted;ctx.font='22px Arial,sans-serif';ctx.fillText('Максимальный балл: 60 · возможный уменьшается при Н/П',margin+355,y+132);
 
         y+=270;
         ctx.fillStyle=ink;ctx.font='700 30px Arial,sans-serif';ctx.fillText('Результаты по этапам',margin,y);
         y+=34;
-        const cols=[margin,720,880,1040];
+        const cols=[margin,660,780,910,1040];
         ctx.fillStyle='#eae3da';ctx.fillRect(margin,y,1056,50);
         ctx.fillStyle=ink;ctx.font='700 18px Arial,sans-serif';
-        ['Этап','Макс.','Получено','%'].forEach((t,i)=>ctx.fillText(t,cols[i]+8,y+32));
+        ['Этап','Макс.','Возможный*','Получено','%'].forEach((t,i)=>ctx.fillText(t,cols[i]+8,y+32));
         y+=50;
         ctx.font='18px Arial,sans-serif';
         data.sectionResults.forEach(r=>{
@@ -411,7 +413,8 @@
             ctx.fillStyle=ink;ctx.fillText(r.title,cols[0]+8,y+34);
             ctx.textAlign='right';
             ctx.fillText(String(r.max),cols[2]-15,y+34);
-            ctx.fillText(String(r.obtained),cols[3]-15,y+34);
+            ctx.fillText(String(r.possible),cols[3]-15,y+34);
+            ctx.fillText(String(r.obtained),cols[4]-15,y+34);
             ctx.fillStyle=copperDark;ctx.fillText(r.percent===null?'Н/П':`${r.percent}%`,margin+1040,y+34);
             ctx.textAlign='left';
             y+=54;
@@ -436,7 +439,7 @@
 
     function drawSectionPage(data, section) {
         const r=data.sectionResults.find(x=>x.id===section.id);
-        const {canvas,ctx}=basePdfPage(`${section.id}. ${section.title}`,`Получено ${r.obtained} · Максимальный ${r.max} · ${r.percent===null?'Н/П':r.percent+'%'}`);
+        const {canvas,ctx}=basePdfPage(`${section.id}. ${section.title}`,`Получено ${r.obtained} из ${r.possible} возможных · ${r.percent===null?'Н/П':r.percent+'%'}`);
         const ink='#2d2b2a',muted='#6f655b',copperDark='#b07d65',soft='#f7f2ec',line='#e6ddd4';
         const margin=92;
         let y=270;
